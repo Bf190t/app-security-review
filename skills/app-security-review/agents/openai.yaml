@@ -1,0 +1,6 @@
+interface:
+  display_name: "应用安全审查"
+  short_description: "隔离副本+离线扫描+四组并行审查+复现验证+独立复查+中文报告"
+  default_prompt: "用 $app-security-review 给这个项目做一次全面安全审查：先问清范围和我的硬性边界，在隔离副本里扫描和复现，再给我一份中文报告。"
+policy:
+  allow_implicit_invocation: true

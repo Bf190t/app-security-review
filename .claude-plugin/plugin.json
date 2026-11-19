@@ -1,0 +1,13 @@
+{
+  "name": "app-security-review",
+  "version": "1.3.0",
+  "description": "A security review of your own app that ends in fixes: isolated copy without real secrets, offline scan, four parallel reviewers who reproduce every finding, fixes checked by reviewers who did not write them, and a plain-language report. Web consoles, local services, native macOS apps, AI agents, MCP servers and chat bots. Written in Chinese.",
+  "author": {
+    "name": "Bf190t",
+    "url": "https://github.com/Bf190t"
+  },
+  "homepage": "https://github.com/Bf190t/app-security-review",
+  "repository": "https://github.com/Bf190t/app-security-review",
+  "license": "MIT",
+  "keywords": ["security", "security-review", "code-review", "static-analysis", "secrets", "prompt-injection", "mcp", "macos", "chinese"]
+}
