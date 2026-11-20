@@ -5,7 +5,7 @@
 A skill for Claude Code and Codex. The offline scanner also works on its own. Free; the scripts run locally and offline and need no cloud API (the review itself is done by the assistant you use).
 
 > 💡 **Idea and workflow: [@Bf190t](https://github.com/Bf190t)**
-> The author reviewed several AI-written apps of their own (a web console, a desktop companion with a local model, a photo editor) and turned what actually worked into a reusable workflow, with scripts and checklists written with Claude Code. Use, change and share it freely; please keep the credit (MIT license).
+> The author reviewed several AI-written apps of their own (a web console, a desktop companion with a local model, a photo editor, a video maker that writes and voices scripts in the cloud) and turned what actually worked into a reusable workflow, with scripts and checklists written with Claude Code. Use, change and share it freely; please keep the credit (MIT license).
 
 > ⚠️ **Only for code and local services you own.** It is not a penetration-testing tool and does not scan other people's sites or servers.
 
@@ -23,7 +23,7 @@ This workflow:
 
 1. **Asks for your hard boundaries first**: which data must never reach the cloud, be pushed or leave the machine. Breaking one counts as high severity.
 2. **Makes an isolated copy without real secrets.** All experiments run in the copy; production stays read-only.
-3. **Runs an offline scan**: hard-coded secrets (redacted in every output), risky patterns, hallucinated packages, unpinned dependencies, and risky Swift patterns in native macOS apps.
+3. **Runs an offline scan**: hard-coded secrets (redacted in every output; hex keys, UUIDs, unquoted `.env` values and secrets written as environment-variable defaults included), risky patterns, hallucinated packages, unpinned dependencies, and risky Swift patterns in native macOS apps.
 4. **Has four reviewers work in parallel** (web auth, outbound requests and subprocesses, AI and agents, data/secrets/dependencies; native apps are split differently). **Only what reproduces in the copy counts as a finding**, each with a script.
 5. **Fixes each group in its own copy**, merges them three-way, and turns the reproduction scripts into regression tests.
 6. **Two reviewers who did not write the fixes**: one tries to bypass them (case, full-width forms, Traditional Chinese, zero-width characters, other paths…), one checks that nothing else broke.
@@ -39,6 +39,7 @@ Found and fixed in apps reviewed this way (details, without private information,
 | macOS desktop companion talking to a local model server (LM Studio) (Swift) | While the model server was off, another account could take its port, pose as it and receive whole conversations |
 | Open-source desktop companion Desktop Companion (Swift + Python model helper) | A "no network" sandbox escaped with `/usr/bin/open`; the crisis line cut off; a file that should not have been published still in the Git history |
 | Local photo editor (Python) | Decompression bombs need limits inside the decoder; slow connections need three separate time limits |
+| Local video maker (Python + browser rendering + cloud writing and voice) | "Local only" topics reached cloud requests once spelled differently (traditional characters, pinyin, homophones, look-alike letters): one gate in front of every cloud request is what holds; a "no network" render sandbox could still change the everyday Chrome's settings and leave through local sockets |
 
 All findings and fixes for [Desktop Companion](https://github.com/Bf190t/mac-desktop-companion) 0.2.2 are in its [security notice](https://github.com/Bf190t/mac-desktop-companion/blob/main/docs/SECURITY_NOTICE_2026-11.md).
 
@@ -97,6 +98,7 @@ The assistant first asks three things: the scope, your hard boundaries, and whet
 <project python> skills/app-security-review/scripts/security_scan.py --root <project> --write-baseline  # write a baseline, then add a reason to each entry
 ```
 
+- Before publishing a project, scan again with `--all-files`: data folders, tests, build output and files without a suffix too (normally skipped or limited to code).
 - Exit codes: 0 no unreviewed findings; 1 some (use it in tests or CI); 2 bad arguments; 3 scanner error or broken baseline.
 - Baseline entries whose reason is empty, null or starts with TODO still count as unreviewed.
 - Secrets are redacted in all output and in the baseline, on a best-effort basis: a secret with no field name, no known prefix and no random look, or one split into pieces, can still show; file names are not redacted.

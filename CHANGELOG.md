@@ -1,5 +1,21 @@
 # 更新记录 / Changelog
 
+## 1.4.0 · 2026-11-20 · 扫描器多认几类密钥、视频制作 app 的案例
+
+- 扫描器（`security_scan.py`）补了认不出的密钥，都来自一次发布前检查时的实测，又经过独立复查员两轮：
+  - 敏感字段名下的十六进制密钥（`secrets.token_hex(16)` 生成的 32 位，带不带 `0x`）和 UUID：以前熵不够高就放过了。新规则 `secret_hex_or_uuid_literal`；`cache_key`、`etag`、`commit`、`public_key` 这类名字下的哈希不算。
+  - 写在环境变量默认值里的密钥：`os.getenv("X", "<密钥>")`、`default=`、`getenv(…) or "…"`、`process.env.X || "…"`、`import.meta.env`、`Deno.env.get`、Swift `environment["X"] ?? "…"`、Kotlin `?:`、Java `getOrDefault`、Ruby `ENV.fetch` / `ENV["X"] ||`、Laravel / django-environ 的 `env("X", …)`、`${X:-…}` / `${X:=…}`。以前整行只要有 `os.environ` 就跳过。新规则 `secret_env_default`：变量名敏感时宽松判断，不敏感时（模型名、路径、版本号）只认十六进制、UUID 和明显随机的长串。
+  - `.env`、YAML、`.npmrc`、shell 脚本里不带引号的值：新规则 `secret_unquoted_value`（不在代码文件里查，那里不带引号的是表达式或类型）；名字和值必须在同一行，空键不会吞掉下一行。
+  - XML / Android / .NET 配置里的值（`<string name="api_key">…</string>`、`<add key="ApiSecret" value="…"/>`、`.resx` 的 `<data><value>`）：新规则 `secret_config_value`。
+  - `TOKEN_MODEL`、`SECRET_KEY_FILE`、`AUTH_PROVIDER`、`TOKENIZER` 这类「关于密钥的设置」名字下的模型名、路径、普通取值不报；名字里有 secret / password / pass / token / encryption / master / salt 这类词的永远照报。
+  - 空内容的 MD5 / SHA、教科书 UUID、`0123…f` 这类常见示例值，所有密钥规则都不报。
+- 打码更彻底：同一个文件里认出的密钥值，在这个文件所有发现的源码行里统一打码（跨行写的调用、`password=<前半>,<后半>` 这种被分隔符切开的值都不会漏半截）。
+- 扫的文件多了：别的语言（Go、Kotlin、Java、Ruby、PHP、Rust、C …）、密钥文件（`.pem` / `.key` / `.p8` / `.tfvars`）、XML 和 .NET 配置（`.xml` / `.resx` / `.config`）、模板副本（`.example` / `.sample` / `.template` / `.dist` …）、没有后缀的文件（Makefile、`.npmrc`、脚本）。二进制和含 NUL 的文件自动跳过；虚拟环境（带 `pyvenv.cfg` 的目录，不论名字）、内置的 Python 运行时、`.uv-cache` 也跳过。新开关 `--all-files`：每个文件夹、每种后缀都扫，项目公开发布前用，还会报出跳过了几个大文件和读不出的文件。
+- 升级提醒：在几个真实项目上用 1.3 和 1.4 比对过，已有基线条目的指纹都不变（被新跳过的目录里的条目会消失）；新规则和新扫的文件可能多报几条，逐条看过再写进基线。数据目录默认仍只扫代码和 `.env`。还认不出的写法写在扫描器开头的说明里。
+- 自测加了五组 1.4 用例：该报的 60 多种写法（含 400 个带斜杠的 AWS 式密钥、同一行后面跟网址的令牌）、不该报的 30 多种常见值、半截泄露、反斜杠、跨行、空键、虚拟环境、`--all-files`、1.5 万行 `.env` 和 100KB 单行文本的耗时，并检查输出和基线里不出现任何假密钥（Python 3.9 和 3.14）。
+- 新案例四：本机视频制作 app（`references/lessons.md`）。「只留本机」的话题换个写法就进了云端请求，要先还原再查、在所有云端请求出门前加一道总闸；云端配音也要过闸；过滤词按左右两边配对来放行，避免把「居中美观」拦下；「断网沙盒」还要限读取、本机通道、监听端口、UDP、终端设备和 Chrome 的偏好域（Chrome 在 macOS 认 `MAC_CHROMIUM_TMPDIR`）；确认框要绑内容指纹；花钱账本别放缓存。
+- SKILL.md 新规矩第 7 条：会结束进程的代码，先只列不杀地演练（真实案例里一个没演练的判定误结束了约 250 个进程）。复查员说明和清单也加了相应条目。
+
 ## 1.3.0 · 2026-11-19 · 第一次公开 / first public release
 
 - 整理成 GitHub 仓库：中英 README、MIT 许可、Claude Code 插件清单、`install.sh`（Claude Code / Codex）。
