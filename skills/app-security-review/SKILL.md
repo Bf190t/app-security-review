@@ -1,9 +1,9 @@
 ---
 name: app-security-review
-description: 对主人自己的应用（Python / 网页控制台 / 本机服务 / macOS 原生 app / 带 AI 模型、MCP、聊天机器人的程序）做一次能落地的安全审查：先摸清攻击面，在不含真实密钥的隔离副本里跑离线静态扫描，再按 8 类问题派几个独立审查员并行查，每条问题都写复现脚本实际验证，修完再让没写代码的复查员试着绕过、并查功能回归，最后备份、部署、换掉泄露过的密钥，写一份主人看得懂的中文报告，并把扫描接进测试防止复发。主人说"安全审查""查漏洞""安全检查""渗透一下自己的程序""看看有没有安全问题""密钥会不会泄露""提示词注入""MCP 安全""AI 写的代码安不安全"时都用它，即使没说技能名。只审查主人自己的代码和本机服务，不攻击第三方。Also use for any security audit / vulnerability review / pentest of the user's own app, AI agent, MCP server or chat bot.
+description: 对主人自己的应用（Python / 网页控制台 / 本机服务 / macOS 原生 app / Windows 程序 / 带 AI 模型、MCP、聊天机器人的程序）做一次能落地的安全审查：先摸清攻击面，在不含真实密钥的隔离副本里跑离线静态扫描，再按 8 类问题派几个独立审查员并行查，每条问题都写复现脚本实际验证，修完再让没写代码的复查员试着绕过、并查功能回归，最后备份、部署、换掉泄露过的密钥，写一份主人看得懂的中文报告，并把扫描接进测试防止复发。主人说"安全审查""查漏洞""安全检查""渗透一下自己的程序""看看有没有安全问题""密钥会不会泄露""提示词注入""MCP 安全""AI 写的代码安不安全"时都用它，即使没说技能名。只审查主人自己的代码和本机服务，不攻击第三方。Also use for any security audit / vulnerability review / pentest of the user's own app, AI agent, MCP server or chat bot.
 metadata:
-  version: "1.5"
-  updated: "2026-11-21"
+  version: "1.6"
+  updated: "2026-12-08"
 ---
 
 # 应用安全审查（隔离副本 + 并行审查 + 复现验证 + 独立复查）
@@ -46,6 +46,8 @@ metadata:
 - **文件**：写、删、导出、备份、回收站、连接包，以及谁能读这些文件。
 
 路由多时，用 TestClient 把路由列表导出成 JSON，交给审查员逐条核对，做法见 `references/staging-and-deploy.md`。
+
+**Windows 上的程序**：再按 `references/windows.md` 补查数据位置、自启动（注册表、计划任务、服务）、监听端口和防火墙规则、`.bat` / PowerShell 命令拼接、路径和目录联接。
 
 ### 2. 建隔离副本
 下面的 `<技能目录>` 指这个技能所在的文件夹，例如 `~/.claude/skills/app-security-review`。
@@ -168,3 +170,4 @@ $P <技能目录>/scripts/security_scan.py --root <scratchpad>/sec/base [--dirs 
 - `references/staging-and-deploy.md`：测试服务器防呆模板、路由身份矩阵、部署和换密钥。
 - `references/report-template.md`：给主人的中文报告模板。
 - `references/lessons.md`：真实案例里的发现和教训（已去掉私人信息）。
+- `references/windows.md`：Windows 上要多看的地方（自启动、防火墙、命令拼接、路径、目录联接、权限、结束进程）。

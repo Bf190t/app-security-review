@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 1.6.0 · 2026-12-08 · Windows 上要多看的地方
+
+- 新参考页 `references/windows.md`：审查 Windows 上的程序时补查的地方——数据目录（`%APPDATA%`、`%LOCALAPPDATA%`、`%PROGRAMDATA%`）、自启动（注册表 Run 键、启动文件夹、计划任务、服务路径没加引号）、监听端口和防火墙规则（对「公用」网络放行、没限远程地址）、`shell=True` / `.bat` 参数被 `cmd.exe` 二次解析（BatBadBut 一类）/ PowerShell 拼 `-Command`、路径比较（大小写、8.3 短名、结尾点和空格、`::$DATA`、保留名、UNC 路径）、普通用户能建的目录联接、`chmod 600` 基本不管用、只按进程号 `taskkill /PID … /T` 结束自己起的进程、共享临时目录、杀毒软件拦样本、GBK 控制台和 zip 中文名；测试防呆要同时换 `HOME` 和 `USERPROFILE`。
+- 这一页按 Windows 的常见机制整理，还没在真实 Windows 项目上走过完整审查；第一次用先跑两个自测脚本。
+- SKILL.md：描述里加了「Windows 程序」；「摸清攻击面」一步加了指向新页的一行；「文件」一节列上新页。扫描器和脚本没变。
+
 ## 1.5.0 · 2026-11-21 · 审查员的测试别碰真家目录
 
 - 新案例五（`references/lessons.md`）：一次审查里，功能复查员要在临时 HOME 里测一个「往 `~/.ssh/authorized_keys` 加钥匙」的安装脚本，命令在 zsh 里同时写了 `< 文件` 和 `<<<""`（zsh 默认开着 MULTIOS，会把两份输入接起来；bash 只用最后一个），临时 HOME 没起作用，脚本在主人电脑的真实家目录里跑了一遍：`authorized_keys` 多了一行测试钥匙，还多了一个数据文件夹。私钥当场删了，影响不大，但这是审查员自己的测试改了安全配置。写清了现象、原因和两条防法：

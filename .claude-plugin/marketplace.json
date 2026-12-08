@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Security reviews of your own apps (idea and workflow by Bf190t).",
-    "version": "1.5.0"
+    "version": "1.6.0"
   },
   "plugins": [
     {
       "name": "app-security-review",
       "source": "./",
       "description": "A security review of your own app that ends in fixes: isolated copy, offline scan, reproduced findings, independent re-review, plain-language report. Written in Chinese.",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "author": {
         "name": "Bf190t",
         "url": "https://github.com/Bf190t"
