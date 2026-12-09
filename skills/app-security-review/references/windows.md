@@ -29,7 +29,7 @@
 - **结束进程**：只用 `taskkill /PID <自己启动时记下的进程号> /T`，**绝不用 `/IM 程序名`**；进程号会被复用，结束前核对启动时间和程序路径。和 macOS 一样：会结束进程的代码，先只列不杀地演练。
 - **临时目录**：`%TEMP%` 按用户分开；`C:\Windows\Temp`、`C:\ProgramData` 这类共享位置，文件名能猜到就会被别人先占坑。用 `tempfile` 建随机名。
 - **杀毒软件**：扫描器的测试样本、带「像密钥的字符串」的文件，可能被 Defender 拦下或删掉。样本放在审查用的临时目录；不要为了审查去关杀毒软件。
-- **编码**：中文 Windows 控制台默认 GBK（cp936）。脚本读写文件一律显式 `encoding="utf-8"`；打包给 Windows 的 zip 用 Python `zipfile` 打（文件名带 UTF-8 标记，不然中文名会乱码）。
+- **编码**：中文 Windows 控制台默认 GBK（cp936）。这个技能自带的脚本（自测、扫描、建副本、合并）在 Windows 上一律加 `-X utf8` 运行，例如 `python -X utf8 scripts/selftest_scan.py`；不加会因中文编码报错（2026-12-08 在一台中文 Windows 上实测）。脚本读写文件一律显式 `encoding="utf-8"`；打包给 Windows 的 zip 用 Python `zipfile` 打（文件名带 UTF-8 标记，不然中文名会乱码）。
 
 ## 3. 隔离副本和测试
 

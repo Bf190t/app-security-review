@@ -1,5 +1,10 @@
 # 更新记录 / Changelog
 
+## 1.6.1 · 2026-12-09 · Windows 上脚本要加 `-X utf8`
+
+- 在一台中文 Windows 上第一次走完整审查时发现：技能自带的脚本（自测、扫描等）不加 `-X utf8` 会因中文编码报错。SKILL.md 第 2 步 `P=` 那行和 `references/windows.md`「编码」一条写明 Windows 上一律加 `-X utf8`。
+- 只改了说明，扫描器和脚本没变。
+
 ## 1.6.0 · 2026-12-08 · Windows 上要多看的地方
 
 - 新参考页 `references/windows.md`：审查 Windows 上的程序时补查的地方——数据目录（`%APPDATA%`、`%LOCALAPPDATA%`、`%PROGRAMDATA%`）、自启动（注册表 Run 键、启动文件夹、计划任务、服务路径没加引号）、监听端口和防火墙规则（对「公用」网络放行、没限远程地址）、`shell=True` / `.bat` 参数被 `cmd.exe` 二次解析（BatBadBut 一类）/ PowerShell 拼 `-Command`、路径比较（大小写、8.3 短名、结尾点和空格、`::$DATA`、保留名、UNC 路径）、普通用户能建的目录联接、`chmod 600` 基本不管用、只按进程号 `taskkill /PID … /T` 结束自己起的进程、共享临时目录、杀毒软件拦样本、GBK 控制台和 zip 中文名；测试防呆要同时换 `HOME` 和 `USERPROFILE`。

@@ -2,8 +2,8 @@
 name: app-security-review
 description: 对主人自己的应用（Python / 网页控制台 / 本机服务 / macOS 原生 app / Windows 程序 / 带 AI 模型、MCP、聊天机器人的程序）做一次能落地的安全审查：先摸清攻击面，在不含真实密钥的隔离副本里跑离线静态扫描，再按 8 类问题派几个独立审查员并行查，每条问题都写复现脚本实际验证，修完再让没写代码的复查员试着绕过、并查功能回归，最后备份、部署、换掉泄露过的密钥，写一份主人看得懂的中文报告，并把扫描接进测试防止复发。主人说"安全审查""查漏洞""安全检查""渗透一下自己的程序""看看有没有安全问题""密钥会不会泄露""提示词注入""MCP 安全""AI 写的代码安不安全"时都用它，即使没说技能名。只审查主人自己的代码和本机服务，不攻击第三方。Also use for any security audit / vulnerability review / pentest of the user's own app, AI agent, MCP server or chat bot.
 metadata:
-  version: "1.6"
-  updated: "2026-12-08"
+  version: "1.6.1"
+  updated: "2026-12-09"
 ---
 
 # 应用安全审查（隔离副本 + 并行审查 + 复现验证 + 独立复查）
@@ -52,7 +52,7 @@ metadata:
 ### 2. 建隔离副本
 下面的 `<技能目录>` 指这个技能所在的文件夹，例如 `~/.claude/skills/app-security-review`。
 ```bash
-P=<被审项目自己的 Python>          # 例如项目的 .venv/bin/python
+P=<被审项目自己的 Python>          # 例如项目的 .venv/bin/python；Windows 上写成 P="<python> -X utf8"，不加会因中文编码报错
 $P <技能目录>/scripts/stage_copy.py <代码目录> <scratchpad>/sec/base --dry-run    # 先看清会跳过什么
 $P <技能目录>/scripts/stage_copy.py <代码目录> <scratchpad>/sec/base
 $P <技能目录>/scripts/stage_copy.py <数据目录> <scratchpad>/sec/home --exclude <存密钥的目录>
